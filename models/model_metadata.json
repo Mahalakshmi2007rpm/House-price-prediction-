@@ -1,0 +1,8 @@
+{
+    "model_name": "Linear Regression",
+    "test_rmse": 397418.7372415621,
+    "test_mae": 62889.67034487148,
+    "test_r2": 0.8451319120317564,
+    "n_features": 4730,
+    "target_column": "price"
+}

@@ -1,0 +1,90 @@
+# Configuration for House Price Prediction Project
+
+## Data Configuration
+DATA_FILE: "data/house_price.csv"
+TARGET_COLUMN: null  # Auto-detect by looking for 'price' column. Set explicitly if needed.
+
+## Train-Test Split
+TEST_SIZE: 0.2  # 20% test, 80% train
+RANDOM_STATE: 42  # For reproducibility
+
+## Feature Engineering
+LOG_TRANSFORM_THRESHOLD: 1.0  # Apply log to features with |skewness| > this value
+CREATE_POLYNOMIAL_FEATURES: true
+N_POLYNOMIAL_FEATURES: 2  # Top N numeric features for polynomial expansion
+CREATE_INTERACTION_TERMS: true
+
+## Preprocessing
+IMPUTATION_METHOD_NUMERIC: "median"  # Options: median, mean
+IMPUTATION_METHOD_CATEGORICAL: "mode"  # Options: mode
+MISSING_VALUE_THRESHOLD: 0.5  # Drop columns with > this % missing
+
+## Feature Scaling
+SCALING_METHOD: "standardscaler"  # Options: standardscaler, minmaxscaler, robustscaler
+SCALE_NUMERIC_ONLY: true
+
+## Categorical Encoding
+ENCODING_METHOD: "onehot"  # Options: onehot, label
+DROP_FIRST_CATEGORY: true
+
+## Linear Regression
+LR_PARAMETERS:
+  fit_intercept: true
+  normalize: false
+
+## Random Forest
+RF_PARAMETERS:
+  n_estimators: 100
+  max_depth: 20
+  min_samples_split: 5
+  min_samples_leaf: 2
+  random_state: 42
+  n_jobs: -1  # Use all processors
+
+## Gradient Boosting
+GB_PARAMETERS:
+  n_estimators: 100
+  learning_rate: 0.1
+  max_depth: 5
+  min_samples_split: 5
+  min_samples_leaf: 2
+  loss: "squared_error"  # or 'huber', 'quantile'
+  random_state: 42
+
+## Model Evaluation
+METRICS:
+  - rmse
+  - mae
+  - r2
+
+## Residual Analysis
+OUTLIER_STD_THRESHOLD: 3.0  # Flag residuals > 3 standard deviations
+
+## Model Saving
+MODEL_OUTPUT_DIR: "models"
+SAVE_FORMAT: "pickle"  # Options: pickle, joblib
+SAVE_SCALER: true
+SAVE_FEATURE_NAMES: true
+SAVE_METADATA: true
+
+## Visualization
+PLOT_STYLE: "seaborn-v0_8-darkgrid"
+FIGURE_DPI: 100
+FIGURE_SIZE_SMALL: [10, 6]
+FIGURE_SIZE_MEDIUM: [12, 8]
+FIGURE_SIZE_LARGE: [15, 12]
+
+## Logging
+VERBOSE: true
+LOG_PREDICTIONS: false
+SAVE_LOGS: false
+LOG_FILE: "logs/training.log"
+
+## Advanced Options
+HANDLE_CLASS_IMBALANCE: false  # Not applicable for regression
+CROSS_VALIDATION: false
+CV_FOLDS: 5
+FEATURE_SELECTION: false
+N_FEATURES_TO_SELECT: null
+HYPERPARAMETER_TUNING: false
+GRID_SEARCH_PARAMS: null
